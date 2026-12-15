@@ -84,6 +84,8 @@
   .lineas p{color:var(--gris);font-size:18px}
   .lineas p span{display:block;color:var(--tinta);font-size:16px;margin-top:4px}
   .lineas a{font-size:17px;white-space:nowrap}
+  .ligas{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  @media (max-width:760px){.ligas{flex-direction:row;gap:18px;align-items:baseline}}
   @media (max-width:760px){.lineas li{grid-template-columns:1fr}}
   .aparte{margin-top:28px;font-size:18px;color:var(--gris);max-width:40em}
 
@@ -212,46 +214,47 @@
   <div class="wrap">
     <h2>Lo que hacemos</h2>
     <p class="intro">Trabajamos con fabricantes y distribuidores de México y Estados Unidos, así que casi siempre hay producto, aunque tu campaña crezca. Estas son las líneas que más nos piden.</p>
+    <p class="intro" style="margin-top:-24px"><a class="btn" href="catalogo.html">Ver catálogo completo</a></p>
     <ul class="lineas">
       <li>
         <h3>Playeras y polos</h3>
         <p>Cuello redondo, cuello V, manga larga y polos dri fit para uniforme o evento.</p>
-        <a href="#cotizar" data-cat="Playeras y polos">Cotizar playeras</a>
+        <span class="ligas"><a href="catalogo.html#playeras">Ver modelos</a><a href="#cotizar" data-cat="Playeras y polos">Cotizar playeras</a></span>
       </li>
       <li>
         <h3>Sudaderas y chamarras</h3>
         <p>Con y sin gorro, chamarras y prendas para frío, en los colores de tu marca.</p>
-        <a href="#cotizar" data-cat="Sudaderas y chamarras">Cotizar sudaderas</a>
+        <span class="ligas"><a href="catalogo.html#invierno">Ver modelos</a><a href="#cotizar" data-cat="Sudaderas y chamarras">Cotizar sudaderas</a></span>
       </li>
       <li>
         <h3>Chalecos</h3>
         <p>Fleece, soft shell, acolchados y ligeros, en corte de caballero y dama.</p>
-        <a href="#cotizar" data-cat="Chalecos">Cotizar chalecos</a>
+        <span class="ligas"><a href="catalogo.html#invierno">Ver modelos</a><a href="#cotizar" data-cat="Chalecos">Cotizar chalecos</a></span>
       </li>
       <li>
         <h3>Seguridad y EPP</h3>
         <p>Chalecos reflejantes, cascos y equipo para obra y planta, con tu logo.</p>
-        <a href="#cotizar" data-cat="Seguridad y EPP">Cotizar equipo</a>
+        <span class="ligas"><a href="#cotizar" data-cat="Seguridad y EPP">Cotizar equipo</a></span>
       </li>
       <li>
         <h3>Mochilas y bolsas</h3>
         <p>Morrales, mochilas, maletas deportivas (duffel), bolsos y tote bags.</p>
-        <a href="#cotizar" data-cat="Mochilas y bolsas">Cotizar mochilas</a>
+        <span class="ligas"><a href="catalogo.html#bolsas">Ver modelos</a><a href="#cotizar" data-cat="Mochilas y bolsas">Cotizar mochilas</a></span>
       </li>
       <li>
         <h3>Gorras</h3>
         <p>Gorras bordadas, bucket hats y accesorios para tu equipo.</p>
-        <a href="#cotizar" data-cat="Gorras">Cotizar gorras</a>
+        <span class="ligas"><a href="catalogo.html#gorras">Ver modelos</a><a href="#cotizar" data-cat="Gorras">Cotizar gorras</a></span>
       </li>
       <li>
         <h3>Regalos y promocionales</h3>
         <p>Termos, tazas, plumas, tecnología y kits de bienvenida o de Navidad.</p>
-        <a href="#cotizar" data-cat="Regalos y promocionales">Cotizar regalos</a>
+        <span class="ligas"><a href="catalogo.html#bebidas">Ver modelos</a><a href="#cotizar" data-cat="Regalos y promocionales">Cotizar regalos</a></span>
       </li>
       <li>
         <h3>Reconocimientos</h3>
         <p>Trofeos y placas en vidrio, acrílico y cristal para premiar antigüedad o desempeño.</p>
-        <a href="#cotizar" data-cat="Reconocimientos">Cotizar reconocimientos</a>
+        <span class="ligas"><a href="catalogo.html#reconocimientos">Ver modelos</a><a href="#cotizar" data-cat="Reconocimientos">Cotizar reconocimientos</a></span>
       </li>
     </ul>
     <p class="aparte">¿Quieres que tus empleados o tus clientes pidan sus prendas directo? También creamos y operamos tiendas en línea para empresas (company store o fan shop), así tu marca se ve igual en todas tus sucursales.</p>
