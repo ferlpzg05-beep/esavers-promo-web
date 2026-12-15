@@ -43,7 +43,7 @@
   .pestanas a:hover{color:var(--azul)}
   .pestanas a[aria-current="page"]{color:var(--azul);background:var(--fondo);border-color:var(--linea)}
   .tab[hidden]{display:none}
-  @media (max-width:560px){.logo{font-size:36px}}
+  @media (max-width:560px){.logo{font-size:36px}.pestanas{gap:0}.pestanas a{font-size:16px;padding:9px 9px}}
 
   .btn{display:inline-block;background:var(--azul);color:var(--blanco);text-decoration:none;padding:12px 22px;border-radius:4px;font-size:18px;border:2px solid var(--azul);cursor:pointer;font-family:inherit;line-height:1.2}
   .btn:hover{background:var(--marino);border-color:var(--marino)}
@@ -94,6 +94,7 @@
 
   /* Pasos */
   .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:paso}
+  .sigue{margin-top:40px;font-size:20px}
   .pasos li{counter-increment:paso;border-top:2px solid var(--azul);padding-top:14px}
   .pasos li::before{content:counter(paso);display:block;font-size:34px;color:var(--azul);line-height:1;margin-bottom:8px}
   .pasos h3{font-size:22px;color:var(--marino);margin-bottom:6px}
@@ -200,6 +201,7 @@
       <li><h3>Apruebas tu muestra</h3><p>Te enseñamos cómo queda tu logo en cada producto antes de producir.</p></li>
       <li><h3>Producimos y entregamos</h3><p>Con el 70% de anticipo arrancamos, y te entregamos en Monterrey.</p></li>
     </ol>
+    <p class="sigue">Pedidos desde 50 piezas. <a href="#productos">Mira lo que hacemos</a>, revisa las <a href="#preguntas">preguntas frecuentes</a> o <a href="#cotizar">pide tu cotización</a>.</p>
   </div>
 </section>
 
@@ -270,8 +272,9 @@
     <form id="formCotizacion" novalidate>
       <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" required autocomplete="organization"></div>
       <div><label for="nombre">Tu nombre *</label><input id="nombre" name="nombre" required autocomplete="name"></div>
-      <div><label for="correo">Correo *</label><input id="correo" name="correo" type="email" required autocomplete="email"></div>
-      <div><label for="telefono">Teléfono o WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
+      <p class="full nota" style="margin-top:-6px">Déjanos tu correo o tu WhatsApp, con uno basta.</p>
+      <div><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email"></div>
+      <div><label for="telefono">WhatsApp o teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
       <fieldset class="full" style="border:0">
         <legend class="etq">¿Qué productos te interesan?</legend>
         <div class="checks" id="categorias">
@@ -295,9 +298,10 @@
       </div>
       <div><label for="ubicacion">¿Dónde va el logo?</label><input id="ubicacion" name="ubicacion" placeholder="Ej. pecho izquierdo y espalda"></div>
       <div class="full"><label for="detalle">Tallas, colores, presupuesto o evento</label><textarea id="detalle" name="detalle" placeholder="Ej. 100 playeras azul marino: 30 chicas, 40 medianas y 30 grandes, para la posada de diciembre."></textarea></div>
+      <p class="full nota">Después nos mandas tu logo por ahí mismo.</p>
       <div class="full envio">
-        <button class="btn wa" type="button" id="enviarWA">Enviar por WhatsApp</button>
-        <button class="btn borde" type="button" id="enviarCorreo">Enviar por correo</button>
+        <button class="btn wa" type="button" id="enviarWA">Recibir mi cotización por WhatsApp</button>
+        <button class="btn borde" type="button" id="enviarCorreo">Recibir mi cotización por correo</button>
       </div>
       <p class="full nota" id="avisoForm" role="status"></p>
     </form>
@@ -313,7 +317,7 @@
     <p class="intro">Si la tuya no está aquí, mándanos WhatsApp y te contestamos.</p>
     <details><summary>¿Los precios incluyen IVA?</summary><p>No. Cotizamos antes de IVA y el IVA se agrega en la factura.</p></details>
     <details><summary>¿Qué incluye el precio?</summary><p>El precio por pieza incluye una impresión estándar, por ejemplo tu logo en el pecho. Impresiones extra, empaque individual o armado de kits se cotizan aparte.</p></details>
-    <details><summary>¿Cuál es el pedido mínimo?</summary><p>Depende del producto. Dinos cuántas piezas necesitas y te decimos qué opciones hay.</p></details>
+    <details><summary>¿Cuál es el pedido mínimo?</summary><p>Desde 50 piezas. Si necesitas menos, pregúntanos: en algunos productos se puede.</p></details>
     <details><summary>¿Cuánto tarda mi pedido?</summary><p>Depende de si el producto es nacional o importado y de cómo va el logo. En la cotización te ponemos el tiempo de entrega de cada producto.</p></details>
     <details><summary>¿Cómo ponen el logo?</summary><p>En ropa usamos bordado, serigrafía, vinil textil y DTF. En artículos promocionales, grabado y otras técnicas. Te recomendamos la mejor según el producto y tu logo.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>De contado: al menos 70% de anticipo para arrancar la producción y el resto contra entrega.</p></details>
@@ -387,18 +391,19 @@
   function armarMensaje() {
     var f = document.getElementById('formCotizacion');
     var aviso = document.getElementById('avisoForm');
-    var req = ['empresa', 'nombre', 'correo'];
+    var req = ['empresa', 'nombre'];
     for (var i = 0; i < req.length; i++) {
       var el = f.elements[req[i]];
-      if (!el.value.trim()) { aviso.textContent = 'Nos falta tu empresa, tu nombre o tu correo.'; el.focus(); return null; }
+      if (!el.value.trim()) { aviso.textContent = 'Nos falta el nombre de tu empresa o tu nombre.'; el.focus(); return null; }
     }
-    if (!f.elements.correo.checkValidity()) { aviso.textContent = 'Revisa que el correo esté bien escrito.'; f.elements.correo.focus(); return null; }
+    if (!f.elements.correo.value.trim() && !f.elements.telefono.value.trim()) { aviso.textContent = 'Déjanos tu correo o tu WhatsApp para contestarte.'; f.elements.telefono.focus(); return null; }
+    if (f.elements.correo.value.trim() && !f.elements.correo.checkValidity()) { aviso.textContent = 'Revisa que el correo esté bien escrito.'; f.elements.correo.focus(); return null; }
     aviso.textContent = '';
     var cats = Array.prototype.filter.call(document.querySelectorAll('#categorias input'), function (c) { return c.checked; })
       .map(function (c) { return c.value; }).join(', ');
     var v = function (n) { return f.elements[n].value.trim() || '-'; };
     return [
-      'Hola Fernando, quiero una cotización.',
+      'Hola Fernando, quiero una cotización (desde la página).',
       'Empresa: ' + v('empresa'),
       'Nombre: ' + v('nombre'),
       'Correo: ' + v('correo'),
