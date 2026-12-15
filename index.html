@@ -35,12 +35,15 @@
   /* Encabezado */
   header{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:10}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-  .logo{text-decoration:none;color:var(--azul);font-size:27px;letter-spacing:.3px}
-  .logo small{font-size:18px;color:var(--marino);margin-left:4px}
-  nav{display:flex;gap:24px;align-items:center}
-  nav a{text-decoration:none;color:var(--tinta);font-size:18px}
-  nav a:hover{color:var(--azul);text-decoration:underline}
-  @media (max-width:860px){nav a.sec{display:none}}
+  .logo{text-decoration:none;color:var(--azul);font-size:40px;letter-spacing:.3px;white-space:nowrap;line-height:1}
+  .logo span{color:var(--marino)}
+  header .wrap{height:auto;padding-top:14px;padding-bottom:0;flex-wrap:wrap}
+  .pestanas{display:flex;gap:4px;width:100%;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+  .pestanas a{flex:none;text-decoration:none;color:var(--tinta);font-size:18px;padding:10px 16px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0}
+  .pestanas a:hover{color:var(--azul)}
+  .pestanas a[aria-current="page"]{color:var(--azul);background:var(--fondo);border-color:var(--linea)}
+  .tab[hidden]{display:none}
+  @media (max-width:560px){.logo{font-size:30px}}
 
   .btn{display:inline-block;background:var(--azul);color:var(--blanco);text-decoration:none;padding:12px 22px;border-radius:4px;font-size:18px;border:2px solid var(--azul);cursor:pointer;font-family:inherit;line-height:1.2}
   .btn:hover{background:var(--marino);border-color:var(--marino)}
@@ -155,18 +158,21 @@
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="eSavers promo, inicio">eSavers<small>promo</small></a>
-    <nav aria-label="Secciones">
-      <a class="sec" href="#productos">Productos</a>
-      <a class="sec" href="#historia">Quiénes somos</a>
-      <a class="sec" href="#preguntas">Preguntas</a>
-      <a class="btn" href="#cotizar">Pide tu cotización</a>
+    <a class="logo" href="#inicio" aria-label="eSavers promo, inicio">eSavers <span>promo</span></a>
+    <nav class="pestanas" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#cotizar">Cotiza</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
-<main id="inicio">
+<main>
 
+<div class="tab" data-tab="inicio">
 <section class="portada">
   <div class="wrap">
     <div>
@@ -186,8 +192,30 @@
 </section>
 
 <hr class="costura">
+<section class="frase">
+  <div class="wrap">
+    <blockquote>Invierte en promocionales coleccionables, no en promocionales desechables. No regales por regalar.</blockquote>
+    <cite>Lo que les decimos a nuestros clientes</cite>
+  </div>
+</section>
 
-<section id="productos">
+<section>
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="intro">Así es un pedido normal con nosotros, de la primera plática a la entrega.</p>
+    <ol class="pasos">
+      <li><h3>Nos cuentas</h3><p>Por el formulario o por WhatsApp: qué producto, cuántas piezas, tallas, colores y para cuándo.</p></li>
+      <li><h3>Te cotizamos</h3><p>Te mandamos opciones con fotos, precio por pieza y tiempo de entrega.</p></li>
+      <li><h3>Apruebas tu muestra</h3><p>Te enseñamos cómo queda tu logo en cada producto antes de producir.</p></li>
+      <li><h3>Producimos y entregamos</h3><p>Con el 70% de anticipo arrancamos, y te entregamos en Monterrey.</p></li>
+    </ol>
+  </div>
+</section>
+
+</div>
+
+<div class="tab" data-tab="productos">
+<section>
   <div class="wrap">
     <h2>Lo que hacemos</h2>
     <p class="intro">Trabajamos con fabricantes y distribuidores de México y Estados Unidos, así que casi siempre hay producto, aunque tu campaña crezca. Estas son las líneas que más nos piden.</p>
@@ -237,7 +265,10 @@
   </div>
 </section>
 
-<section id="historia" class="fondo">
+</div>
+
+<div class="tab" data-tab="nosotros">
+<section class="fondo">
   <div class="wrap historia">
     <div class="texto">
       <h2>Quiénes somos</h2>
@@ -255,29 +286,10 @@
   </div>
 </section>
 
-<section class="frase">
-  <div class="wrap">
-    <blockquote>Invierte en promocionales coleccionables, no en promocionales desechables. No regales por regalar.</blockquote>
-    <cite>Lo que les decimos a nuestros clientes</cite>
-  </div>
-</section>
+</div>
 
-<section id="como">
-  <div class="wrap">
-    <h2>Cómo trabajamos</h2>
-    <p class="intro">Así es un pedido normal con nosotros, de la primera plática a la entrega.</p>
-    <ol class="pasos">
-      <li><h3>Nos cuentas</h3><p>Por el formulario o por WhatsApp: qué producto, cuántas piezas, tallas, colores y para cuándo.</p></li>
-      <li><h3>Te cotizamos</h3><p>Te mandamos opciones con fotos, precio por pieza y tiempo de entrega.</p></li>
-      <li><h3>Apruebas tu muestra</h3><p>Te enseñamos cómo queda tu logo en cada producto antes de producir.</p></li>
-      <li><h3>Producimos y entregamos</h3><p>Con el 70% de anticipo arrancamos, y te entregamos en Monterrey.</p></li>
-    </ol>
-  </div>
-</section>
-
-<hr class="costura">
-
-<section id="cotizar">
+<div class="tab" data-tab="cotizar">
+<section>
   <div class="wrap cotizar">
     <div class="lado">
       <h2>Pide tu cotización</h2>
@@ -322,7 +334,10 @@
   </div>
 </section>
 
-<section id="preguntas" class="fondo">
+</div>
+
+<div class="tab" data-tab="preguntas">
+<section>
   <div class="wrap preguntas">
     <h2>Preguntas que nos hacen seguido</h2>
     <p class="intro">Si la tuya no está aquí, mándanos WhatsApp y te contestamos.</p>
@@ -338,7 +353,10 @@
   </div>
 </section>
 
-<section id="contacto">
+</div>
+
+<div class="tab" data-tab="contacto">
+<section>
   <div class="wrap contacto">
     <div>
       <h2>Platiquemos</h2>
@@ -353,6 +371,7 @@
   </div>
 </section>
 
+</div>
 </main>
 
 <footer>
@@ -368,6 +387,22 @@
 
 <script>
   document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Pestañas: cada sección se muestra sola según el enlace (#inicio, #productos, ...)
+  var tabs = document.querySelectorAll('.tab');
+  function mostrar() {
+    var id = location.hash.slice(1);
+    if (!document.querySelector('.tab[data-tab="' + id + '"]')) id = 'inicio';
+    tabs.forEach(function (t) { t.hidden = t.getAttribute('data-tab') !== id; });
+    document.querySelectorAll('.pestanas a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({block: 'nearest', inline: 'nearest'}); } else a.removeAttribute('aria-current');
+    });
+    var nombres = {inicio:'', productos:'Productos', nosotros:'Quiénes somos', cotizar:'Cotiza', preguntas:'Preguntas', contacto:'Contacto'};
+    document.title = (nombres[id] ? nombres[id] + ' | ' : '') + 'eSavers promo, uniformes y promocionales con tu logo';
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
 
   // Al dar "Cotizar" en un producto, lo marca en el formulario
   document.querySelectorAll('[data-cat]').forEach(function (a) {
