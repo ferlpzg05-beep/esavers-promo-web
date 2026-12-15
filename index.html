@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eSavers promo | Promocionales y ropa con el logo de tu empresa</title>
+<meta name="description" content="Playeras, polos, sudaderas, chalecos, equipo de seguridad, mochilas y regalos corporativos con el logo de tu empresa. Cotiza en línea. Monterrey, N.L.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0B5394; --azul2:#1C4587; --azul-claro:#E8F0F8; --texto:#1F2933; --gris:#5F6B76; --borde:#D9E2EC; --blanco:#fff; --verde:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Abel",system-ui,sans-serif;color:var(--texto);background:var(--blanco);font-size:18px;line-height:1.55}
+  a{color:var(--azul)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mano{font-family:"Architects Daughter",cursive}
+
+  /* Encabezado */
+  header{position:sticky;top:0;background:var(--blanco);border-bottom:1px solid var(--borde);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--azul)}
+  .logo b{font-size:26px;letter-spacing:.5px}
+  .logo span{font-size:14px;color:var(--azul2);letter-spacing:3px}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{text-decoration:none;color:var(--texto);font-size:17px}
+  nav a:hover{color:var(--azul)}
+  .btn{display:inline-block;background:var(--azul);color:var(--blanco);text-decoration:none;padding:12px 22px;border-radius:6px;font-size:17px;border:2px solid var(--azul);cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--azul2);border-color:var(--azul2)}
+  .btn.claro{background:transparent;color:var(--blanco);border-color:var(--blanco)}
+  .btn.claro:hover{background:rgba(255,255,255,.12)}
+  @media (max-width:820px){nav a:not(.btn){display:none}}
+
+  /* Portada */
+  .hero{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);color:var(--blanco);padding:84px 0 92px}
+  .hero .lema{font-size:22px;opacity:.9}
+  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:10px 0 18px;font-weight:400;max-width:820px}
+  .hero p{font-size:20px;max-width:640px;opacity:.95}
+  .hero .acciones{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero .acciones .btn{background:var(--blanco);color:var(--azul);border-color:var(--blanco)}
+  .hero .acciones .btn.claro{background:transparent;color:var(--blanco)}
+
+  section{padding:72px 0}
+  section h2{font-size:36px;font-weight:400;color:var(--azul);margin-bottom:8px}
+  section .sub{color:var(--gris);font-size:19px;max-width:700px;margin-bottom:36px}
+  .alt{background:var(--azul-claro)}
+
+  /* Catálogo */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .cat{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .cat .icono{width:52px;height:52px;border-radius:50%;background:var(--azul-claro);display:grid;place-items:center;color:var(--azul)}
+  .cat h3{font-size:22px;font-weight:400;color:var(--azul2)}
+  .cat p{color:var(--gris);font-size:16px;flex:1}
+  .cat .marcas{font-size:14px;color:var(--azul)}
+  .cat a{font-size:16px}
+
+  /* Pasos */
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:paso}
+  .paso{position:relative;padding-top:56px}
+  .paso::before{counter-increment:paso;content:counter(paso);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--azul);color:var(--blanco);display:grid;place-items:center;font-size:22px}
+  .paso h3{font-size:22px;font-weight:400;color:var(--azul2);margin-bottom:4px}
+  .paso p{color:var(--gris);font-size:17px}
+
+  /* Por qué */
+  .razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .razon h3{font-size:21px;font-weight:400;color:var(--azul2)}
+  .razon p{color:var(--gris);font-size:17px}
+  .cita{margin-top:40px;font-size:26px;color:var(--azul);text-align:center}
+
+  /* Formulario */
+  form{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  form .full{grid-column:1/-1}
+  label{display:block;font-size:16px;color:var(--azul2);margin-bottom:6px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--borde);border-radius:6px;font-family:inherit;font-size:17px;color:var(--texto);background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+  textarea{min-height:110px;resize:vertical}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+  .checks label{display:flex;align-items:center;gap:6px;color:var(--texto);font-size:16px;margin:0}
+  .checks input{width:auto}
+  .nota{font-size:15px;color:var(--gris)}
+  .envio{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn.wa{background:var(--verde);border-color:var(--verde);color:#fff}
+  .btn.wa:hover{filter:brightness(.95)}
+  @media (max-width:700px){form{grid-template-columns:1fr}}
+
+  /* FAQ */
+  details{border-bottom:1px solid var(--borde);padding:18px 0}
+  summary{cursor:pointer;font-size:20px;color:var(--azul2);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";font-size:24px;color:var(--azul)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--gris);font-size:17px;max-width:820px}
+
+  /* Contacto y pie */
+  .contacto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .contacto .cat{gap:4px}
+  footer{background:var(--azul2);color:#fff;padding:32px 0;font-size:16px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:#fff}
+
+  /* Botón flotante WhatsApp */
+  .wa-flotante{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+  .wa-flotante svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="eSavers promo, inicio"><b>eSavers</b><span>promo</span></a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn" href="#cotizar">Pedir cotización</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="lema mano">¡Cuida tu marca!</div>
+    <h1>Ropa y promocionales con el logo de tu empresa, con calidad premium.</h1>
+    <p>Uniformes, playeras, polos, sudaderas, chalecos, equipo de seguridad, mochilas y regalos corporativos. Tú eliges, nosotros cotizamos, imprimimos y entregamos.</p>
+    <div class="acciones">
+      <a class="btn" href="#cotizar">Pedir cotización</a>
+      <a class="btn claro" href="#catalogo">Ver catálogo</a>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <h2>Catálogo</h2>
+    <p class="sub">Trabajamos con marcas reconocidas y proveedores en México y Estados Unidos. Elige una categoría y pídenos cotización: te mandamos opciones, colores y precios.</p>
+    <div class="grid">
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></div>
+        <h3>Playeras y polos</h3>
+        <p>Cuello redondo, cuello V, manga larga y polos para uniforme o evento.</p>
+        <div class="marcas">Gildan · Core365 · Port Authority</div>
+        <a href="#cotizar" data-cat="Playeras y polos">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3 3 7v5l2 1v8h14v-8l2-1V7l-5-4c-1 2-2.5 3-4 3S9 5 8 3Z"/><path d="M10 14h4v4h-4z"/></svg></div>
+        <h3>Sudaderas y chamarras</h3>
+        <p>Sudaderas con y sin gorro, chamarras y prendas para clima frío.</p>
+        <div class="marcas">Gildan · Columbia · The North Face</div>
+        <a href="#cotizar" data-cat="Sudaderas y chamarras">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h2l2 3 2-3h2l3 4v14H5V7l3-4Z"/><path d="M12 6v15"/></svg></div>
+        <h3>Chalecos</h3>
+        <p>Fleece, soft shell, acolchados y ligeros, en corte de caballero y dama.</p>
+        <div class="marcas">Port Authority · Core365 · Eddie Bauer</div>
+        <a href="#cotizar" data-cat="Chalecos">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 6v4"/><path d="M3 17v2h18v-2"/></svg></div>
+        <h3>Seguridad y EPP</h3>
+        <p>Chalecos reflejantes, cascos y equipo para obra y planta, con tu logo bordado.</p>
+        <div class="marcas">Nacional e importado</div>
+        <a href="#cotizar" data-cat="Seguridad y EPP">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6"/></svg></div>
+        <h3>Mochilas y bolsas</h3>
+        <p>Morrales, mochilas, duffel bags, bolsos de hombro y tote bags.</p>
+        <div class="marcas">Nacional e importado</div>
+        <a href="#cotizar" data-cat="Mochilas y bolsas">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 15a8 8 0 0 1 16 0H4Z"/><path d="M2 15h20"/></svg></div>
+        <h3>Gorras y bucket hats</h3>
+        <p>Gorras bordadas, bucket hats y accesorios para tu equipo.</p>
+        <div class="marcas">Nacional e importado</div>
+        <a href="#cotizar" data-cat="Gorras">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg></div>
+        <h3>Regalos y promocionales</h3>
+        <p>Termos, tazas, plumas, llaveros, pins, tecnología y kits de bienvenida o Navidad.</p>
+        <div class="marcas">Más de mil artículos disponibles</div>
+        <a href="#cotizar" data-cat="Regalos y promocionales">Cotizar →</a>
+      </article>
+      <article class="cat">
+        <div class="icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div>
+        <h3>Reconocimientos</h3>
+        <p>Trofeos y reconocimientos en vidrio, acrílico y cristal para premiar a tu equipo.</p>
+        <div class="marcas">Awards &amp; Incentives</div>
+        <a href="#cotizar" data-cat="Reconocimientos">Cotizar →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="alt">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="sub">Un proceso sencillo, de la idea a la entrega.</p>
+    <div class="pasos">
+      <div class="paso"><h3>Cuéntanos qué necesitas</h3><p>Llena el formulario o escríbenos por WhatsApp: productos, cantidades, tallas y colores.</p></div>
+      <div class="paso"><h3>Recibe tu cotización</h3><p>Te enviamos opciones con fotos, precios por pieza y tiempos de entrega.</p></div>
+      <div class="paso"><h3>Aprueba tu muestra digital</h3><p>Te mostramos cómo se verá tu logo en cada producto antes de producir.</p></div>
+      <div class="paso"><h3>Producimos y entregamos</h3><p>Con el 70% de anticipo arrancamos producción y te entregamos en Monterrey.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>¿Por qué eSavers promo?</h2>
+    <p class="sub">Desde 2018 atendemos empresas en Monterrey, las principales ciudades de México y el sur de Texas.</p>
+    <div class="razones">
+      <div class="razon"><h3>Calidad premium</h3><p>Marcas reconocidas y líneas creadas para uniformes y promocionales.</p></div>
+      <div class="razon"><h3>Sin inventarios para ti</h3><p>Trabajamos con fabricantes y distribuidores en México y Estados Unidos, así que es difícil que se acabe el producto si tu campaña crece.</p></div>
+      <div class="razon"><h3>Acompañamiento</h3><p>Te ayudamos a planear tu evento, campaña o regalo corporativo para posicionar tu marca.</p></div>
+      <div class="razon"><h3>Company Store</h3><p>Creamos y operamos una tienda en línea para que tus empleados o fans pidan sus prendas directamente.</p></div>
+    </div>
+    <p class="cita mano">Invierte en promocionales coleccionables… no en promocionales desechables.</p>
+  </div>
+</section>
+
+<section id="cotizar" class="alt">
+  <div class="wrap">
+    <h2>Pide tu cotización</h2>
+    <p class="sub">Llena estos datos y te respondemos con tu cotización. Entre más detalle nos des, más rápido y exacto será.</p>
+    <form id="formCotizacion" novalidate>
+      <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" required autocomplete="organization"></div>
+      <div><label for="nombre">Tu nombre *</label><input id="nombre" name="nombre" required autocomplete="name"></div>
+      <div><label for="correo">Correo *</label><input id="correo" name="correo" type="email" required autocomplete="email"></div>
+      <div><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
+      <div class="full">
+        <label>¿Qué productos te interesan?</label>
+        <div class="checks" id="categorias">
+          <label><input type="checkbox" value="Playeras y polos">Playeras y polos</label>
+          <label><input type="checkbox" value="Sudaderas y chamarras">Sudaderas y chamarras</label>
+          <label><input type="checkbox" value="Chalecos">Chalecos</label>
+          <label><input type="checkbox" value="Seguridad y EPP">Seguridad y EPP</label>
+          <label><input type="checkbox" value="Mochilas y bolsas">Mochilas y bolsas</label>
+          <label><input type="checkbox" value="Gorras">Gorras</label>
+          <label><input type="checkbox" value="Regalos y promocionales">Regalos y promocionales</label>
+          <label><input type="checkbox" value="Reconocimientos">Reconocimientos</label>
+        </div>
+      </div>
+      <div><label for="cantidad">Cantidad aproximada de piezas</label><input id="cantidad" name="cantidad" inputmode="numeric" placeholder="Ej. 150"></div>
+      <div><label for="fecha">¿Para cuándo lo necesitas?</label><input id="fecha" name="fecha" type="date"></div>
+      <div><label for="impresion">Tipo de marcado</label>
+        <select id="impresion" name="impresion">
+          <option value="">No sé, recomiéndenme</option>
+          <option>Bordado</option><option>Serigrafía</option><option>Vinil textil</option><option>DTF</option><option>Grabado láser</option>
+        </select>
+      </div>
+      <div><label for="ubicacion">¿Dónde va el logo?</label><input id="ubicacion" name="ubicacion" placeholder="Ej. pecho izquierdo y espalda"></div>
+      <div class="full"><label for="detalle">Detalles: tallas, colores, presupuesto, evento</label><textarea id="detalle" name="detalle" placeholder="Ej. 100 playeras azul marino, 30 S, 40 M, 30 L, para posada de diciembre."></textarea></div>
+      <div class="full envio">
+        <button class="btn wa" type="button" id="enviarWA">Enviar por WhatsApp</button>
+        <button class="btn" type="button" id="enviarCorreo">Enviar por correo</button>
+        <span class="nota">Puedes mandar tu logo como archivo en el mismo chat o correo.</span>
+      </div>
+      <p class="full nota" id="avisoForm" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+    <details><summary>¿Los precios incluyen IVA?</summary><p>No. Nuestras cotizaciones se presentan antes de IVA, que se agrega en la factura.</p></details>
+    <details><summary>¿Qué incluye el precio?</summary><p>El precio por pieza incluye una impresión estándar, por ejemplo tu logo en el pecho. Impresiones adicionales, empaque individual o armado de kits se cotizan aparte.</p></details>
+    <details><summary>¿Cuál es el pedido mínimo?</summary><p>Depende del producto. Escríbenos con la cantidad que necesitas y te decimos las opciones disponibles.</p></details>
+    <details><summary>¿Cuánto tarda mi pedido?</summary><p>Depende de si el producto es nacional o importado y del tipo de marcado. En tu cotización te indicamos el tiempo de entrega de cada producto.</p></details>
+    <details><summary>¿Qué métodos de marcado manejan?</summary><p>Bordado, serigrafía, vinil textil y DTF para prendas; grabado y otras técnicas para artículos promocionales. Te recomendamos el mejor según el producto y tu logo.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Pago de contado, con al menos 70% de anticipo para iniciar producción y el resto contra entrega.</p></details>
+    <details><summary>¿Dónde entregan?</summary><p>Entregamos en Monterrey, N.L. Para otras ciudades de México cotizamos el envío.</p></details>
+    <details><summary>¿Puedo ver cómo quedará mi logo antes de producir?</summary><p>Sí. Te enviamos una muestra digital para que la apruebes antes de iniciar.</p></details>
+    <details><summary>¿Facturan?</summary><p>Sí, facturamos como ESAVERS, S.A. de C.V.</p></details>
+  </div>
+</section>
+
+<section id="contacto" class="alt">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p class="sub">Con gusto te atendemos.</p>
+    <div class="contacto">
+      <div class="cat"><h3>WhatsApp</h3><p><a href="https://wa.me/528182872345">81 8287 2345</a></p></div>
+      <div class="cat"><h3>Correo</h3><p><a href="mailto:esavers.promo@gmail.com">esavers.promo@gmail.com</a></p></div>
+      <div class="cat"><h3>Ubicación</h3><p>Monterrey, Nuevo León, México</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anio"></span> ESAVERS, S.A. de C.V. · <span class="mano">¡Cuida tu marca!</span></span>
+    <span>Promotional Products · Branded Apparel · Company Store</span>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/528182872345?text=Hola%2C%20me%20interesa%20una%20cotizaci%C3%B3n%20de%20promocionales." aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Al dar "Cotizar" en una categoría, la marca en el formulario
+  document.querySelectorAll('[data-cat]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var cat = a.getAttribute('data-cat');
+      document.querySelectorAll('#categorias input').forEach(function (c) {
+        if (c.value === cat) c.checked = true;
+      });
+    });
+  });
+
+  function armarMensaje() {
+    var f = document.getElementById('formCotizacion');
+    var aviso = document.getElementById('avisoForm');
+    var req = ['empresa', 'nombre', 'correo'];
+    for (var i = 0; i < req.length; i++) {
+      var el = f.elements[req[i]];
+      if (!el.value.trim()) { aviso.textContent = 'Por favor llena: empresa, nombre y correo.'; el.focus(); return null; }
+    }
+    if (!f.elements.correo.checkValidity()) { aviso.textContent = 'Revisa que el correo esté bien escrito.'; f.elements.correo.focus(); return null; }
+    aviso.textContent = '';
+    var cats = Array.prototype.filter.call(document.querySelectorAll('#categorias input'), function (c) { return c.checked; })
+      .map(function (c) { return c.value; }).join(', ');
+    var v = function (n) { return f.elements[n].value.trim() || '—'; };
+    return [
+      'Solicitud de cotización eSavers promo',
+      'Empresa: ' + v('empresa'),
+      'Nombre: ' + v('nombre'),
+      'Correo: ' + v('correo'),
+      'Teléfono: ' + v('telefono'),
+      'Productos: ' + (cats || '—'),
+      'Cantidad aprox.: ' + v('cantidad'),
+      'Fecha requerida: ' + v('fecha'),
+      'Marcado: ' + (f.elements.impresion.value || 'Recomiéndenme'),
+      'Ubicación del logo: ' + v('ubicacion'),
+      'Detalles: ' + v('detalle')
+    ].join('\n');
+  }
+
+  document.getElementById('enviarWA').addEventListener('click', function () {
+    var m = armarMensaje(); if (!m) return;
+    window.open('https://wa.me/528182872345?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
+  document.getElementById('enviarCorreo').addEventListener('click', function () {
+    var m = armarMensaje(); if (!m) return;
+    var emp = document.getElementById('empresa').value.trim();
+    location.href = 'mailto:esavers.promo@gmail.com?subject=' + encodeURIComponent('Cotización - ' + emp) + '&body=' + encodeURIComponent(m);
+  });
+</script>
+</body>
+</html>
