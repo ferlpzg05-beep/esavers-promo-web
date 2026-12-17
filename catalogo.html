@@ -7,78 +7,78 @@
 <meta name="description" content="Catálogo de eSavers promo: playeras, polos, sudaderas, gorras, mochilas, termos, plumas, tecnología y más, con el logo de tu empresa. Arma tu lista y pide tu cotización.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abel&family=Architects+Daughter&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
 <style>
   :root{--azul:#0B5394;--marino:#1C4587;--tinta:#14233A;--gris:#55606C;--linea:#C9D6E5;--fondo:#F2F6FA;--blanco:#FFFFFF;--wa:#1FA855}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Abel",system-ui,sans-serif;color:var(--tinta);background:var(--blanco);font-size:18px;line-height:1.5}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--blanco);font-size:16px;line-height:1.45}
   a{color:var(--azul)}
   :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  .mano{font-family:"Architects Daughter",cursive}
-  h1,h2,h3{font-weight:400;line-height:1.15}
+  h1,h2,h3{font-weight:600;line-height:1.2}
   .costura{border:0;border-top:2px dashed var(--azul);opacity:.55;margin:0}
 
   header{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:10}
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:0}
-  .logo{text-decoration:none;color:var(--azul);font-size:40px;font-weight:700;white-space:nowrap;line-height:1;-webkit-text-stroke:.6px var(--azul)}
+  .logo{font-family:"Abel",sans-serif;text-decoration:none;color:var(--azul);font-size:40px;font-weight:700;white-space:nowrap;line-height:1;-webkit-text-stroke:.6px var(--azul)}
   .logo span{font-size:.55em;font-weight:400;-webkit-text-stroke:0;color:var(--marino);letter-spacing:1px;margin-left:-3px}
   .pestanas{display:flex;gap:4px;width:100%;overflow-x:auto;margin-top:12px;scrollbar-width:none}
   .pestanas a{flex:none;text-decoration:none;color:var(--tinta);font-size:18px;padding:10px 16px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0}
   .pestanas a:hover{color:var(--azul)}
   .pestanas a[aria-current="page"]{color:var(--azul);background:var(--fondo);border-color:var(--linea)}
 
-  .portada{background:var(--fondo);padding:28px 0 22px}
-  .portada h1{font-size:clamp(28px,4vw,40px);color:var(--marino)}
-  .portada p{color:var(--gris);max-width:44em;margin-top:6px}
+  .portada{padding:26px 0 6px}
+  .portada h1{font-size:clamp(24px,3vw,30px);color:var(--tinta)}
+  .portada p{color:var(--gris);max-width:44em;margin-top:4px;font-size:15px}
 
   .cuerpo{display:grid;grid-template-columns:250px 1fr;gap:28px;padding-top:26px;padding-bottom:60px}
   .cuerpo>*{min-width:0}
   @media (max-width:860px){.cuerpo{grid-template-columns:1fr}}
 
   .lado h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--gris);margin:0 0 8px}
-  .cats{list-style:none;border:1px solid var(--linea);border-radius:6px;overflow:hidden}
-  .cats button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:8px 12px;cursor:pointer;font-size:17px;border-top:1px solid var(--linea)}
-  .cats li:first-child button{border-top:0}
-  .cats button:hover{background:var(--fondo)}
-  .cats button[aria-pressed="true"]{background:var(--azul);color:#fff}
-  .cats small{opacity:.7}
-  @media (max-width:860px){.cats{display:flex;overflow-x:auto;border:0;gap:6px}.cats button{border:1px solid var(--linea);border-radius:20px;white-space:nowrap;width:auto;gap:8px}.cats li:first-child button{border:1px solid var(--linea)}}
+  .cats{list-style:none}
+  .cats button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:5px 8px;cursor:pointer;font-size:15px;border-radius:4px}
+    .cats button:hover{background:var(--fondo)}
+  .cats button[aria-pressed="true"]{background:var(--fondo);color:var(--azul);font-weight:600}
+  .cats small{color:var(--gris);font-weight:400}
+  @media (max-width:860px){.cats{display:flex;overflow-x:auto;border:0;gap:6px}.cats button{border:1px solid var(--linea);border-radius:20px;white-space:nowrap;width:auto;gap:8px}}
 
   .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
-  .filtros label{display:flex;flex-direction:column;font-size:15px;color:var(--gris);gap:3px}
-  .filtros input[type=search],.filtros select{padding:9px 10px;border:1px solid #AFC0D3;border-radius:4px;font-family:inherit;font-size:17px;color:var(--tinta);background:#fff;min-width:170px}
+  .filtros label{display:flex;flex-direction:column;font-size:13px;color:var(--gris);gap:3px}
+  .filtros input[type=search],.filtros select{padding:9px 10px;border:1px solid #AFC0D3;border-radius:4px;font-family:inherit;font-size:15px;color:var(--tinta);background:#fff;min-width:160px}
   .filtros input[type=search]{min-width:240px}
   @media (max-width:560px){.filtros>label:not(.check){flex:1 1 100%}.filtros input[type=search],.filtros select{min-width:0;width:100%}.rejilla{grid-template-columns:1fr 1fr;gap:10px}.info h3{font-size:17px}}
-  .check{flex-direction:row!important;align-items:center;gap:6px!important;padding-bottom:9px;color:var(--tinta)!important;font-size:17px!important}
-  details.mas{font-size:16px;padding-bottom:9px}
+  .check{flex-direction:row!important;align-items:center;gap:6px!important;padding-bottom:9px;color:var(--tinta)!important;font-size:15px!important}
+  details.mas{font-size:15px;padding-bottom:9px}
   details.mas summary{cursor:pointer;color:var(--azul)}
-  details.mas[open]{flex-basis:100%;padding:10px 12px;border:1px dashed var(--linea);border-radius:6px}
+  details.mas[open]{flex-basis:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:6px}
   details.mas .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .resumen{color:var(--gris);font-size:16px;margin-bottom:12px}
+  .resumen{color:var(--gris);font-size:14px;margin-bottom:12px}
 
-  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;list-style:none}
-  .tarjeta{border:1px solid var(--linea);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:#fff}
-  .foto{aspect-ratio:4/3;background:var(--fondo);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--marino);position:relative;border-bottom:1px dashed var(--linea)}
-  .foto b{font-size:42px;font-weight:400;font-family:"Architects Daughter",cursive;line-height:1}
-  .foto span{font-size:13px;color:var(--gris);margin-top:4px}
-  .foto .sello{position:absolute;top:8px;left:8px;font-size:13px;background:var(--azul);color:#fff;padding:2px 8px;border-radius:10px}
-  .foto .sello.nuevo{background:#fff;color:var(--azul);border:1px solid var(--azul)}
-  .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .info h3{font-size:19px;color:var(--tinta)}
-  .info .clave{font-size:13px;color:var(--gris)}
-  .info p{font-size:15px;color:var(--gris)}
-  .info .det{font-size:14px;color:var(--tinta)}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 16px;list-style:none}
+  .tarjeta{display:flex;flex-direction:column;background:#fff}
+  .foto{aspect-ratio:1/1;background:#F4F5F7;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .foto span{font-size:12px;color:#9AA3AD}
+  .foto .sello{position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;background:#fff;color:var(--azul);padding:2px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.3px}
+  .foto .sello.nuevo{color:#B5480B}
+  .info{padding:8px 2px 0;display:flex;flex-direction:column;gap:2px;flex:1}
+  .info h3{font-size:15px;font-weight:500;color:var(--tinta)}
+  .info .clave{font-size:12px;color:var(--gris)}
+  .muestras{display:flex;gap:4px;align-items:center;margin-top:4px;font-size:12px;color:var(--gris)}
+  .muestras i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block}
+    .info .det{font-size:12px;color:var(--gris)}
   .agregar{margin-top:auto;padding-top:8px}
-  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;font-size:16px;border:2px solid var(--azul);cursor:pointer;font-family:inherit;line-height:1.2}
+  .agregar .btn{width:100%;font-size:14px;padding:6px 10px;background:#fff;color:var(--azul);border:1px solid #AFC0D3}
+  .agregar .btn[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;font-size:15px;border:2px solid var(--azul);cursor:pointer;font-family:inherit;line-height:1.2}
   .btn.claro{background:#fff;color:var(--azul)}
   .btn[aria-pressed="true"]{background:#fff;color:var(--azul)}
   .vermas{text-align:center;margin-top:22px}
-  .vacio{padding:30px;text-align:center;color:var(--gris);border:1px dashed var(--linea);border-radius:8px}
+  .vacio{padding:30px;text-align:center;color:var(--gris);background:var(--fondo);border-radius:8px}
 
   .lista{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--marino);color:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(20,35,58,.25);width:min(340px,calc(100vw - 36px))}
   .lista[hidden]{display:none}
-  .lista summary{cursor:pointer;padding:12px 16px;font-size:18px;list-style:none}
+  .lista summary{cursor:pointer;padding:12px 16px;font-size:16px;list-style:none}
   .lista summary::-webkit-details-marker{display:none}
   .lista ul{list-style:none;max-height:40vh;overflow:auto;padding:0 16px;font-size:15px}
   .lista li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.2)}
@@ -87,7 +87,7 @@
   .lista .btn{background:var(--wa);border-color:var(--wa)}
   .lista .btn.claro{background:transparent;color:#fff;border-color:#fff}
 
-  footer{border-top:1px solid var(--linea);padding:22px 0;color:var(--gris);font-size:16px}
+  footer{border-top:1px solid var(--linea);padding:22px 0;color:var(--gris);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
@@ -109,10 +109,9 @@
 <section class="portada">
   <div class="wrap">
     <h1>Catálogo</h1>
-    <p>Elige lo que te interesa, agrégalo a tu lista y mándanosla. Todo lo personalizamos con el logo de tu empresa y te cotizamos sin compromiso.</p>
+    <p>Todo se entrega con el logo de tu empresa. Agrega lo que te interese a tu lista y te mandamos la cotización.</p>
   </div>
 </section>
-<hr class="costura">
 
 <main class="wrap cuerpo">
   <aside class="lado">
@@ -163,7 +162,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="anio"></span> ESAVERS, S.A. de C.V., Monterrey, N.L.</span>
-    <span class="mano">¡Cuida tu marca!</span>
+    <span>¡Cuida tu marca!</span>
   </div>
 </footer>
 
@@ -261,18 +260,21 @@
   }
 
   var NOMBRES = {};
+  var HEX = {blanco:'#FFFFFF',negro:'#1B1B1B',gris:'#9A9EA3',jaspe:'#A7A9AC',oxford:'#4A4E54','carbón':'#3B3E42',plata:'#C9CCD0',azul:'#2D5BA8',marino:'#1C2A4A',royal:'#2448A8',rey:'#2448A8',
+    celeste:'#8EC3E6',cielo:'#8EC3E6',turquesa:'#2BB3B1',rojo:'#C62828',vino:'#6D1A2A',cereza:'#B0123A',cherry:'#B0123A',verde:'#2E8B3D',kelly:'#1E9A4A',botella:'#1F4D2E',
+    'limón':'#C6DE3A',lima:'#A6D23A',amarillo:'#F4D03F',naranja:'#EE7B22',rosa:'#F2A2BC',fucsia:'#D61F7F',fiusha:'#D61F7F',morado:'#6A3D9A','púrpura':'#6A3D9A',lila:'#B79BD6',
+    'café':'#6B4226','marrón':'#6B4226',chocolate:'#4E2E1E',beige:'#D9C7A3',arena:'#D6C29A',kaki:'#BFAE84',dorado:'#C9A227',oro:'#C9A227',natural:'#D9C8A9',
+    'bambú':'#CDB487',madera:'#A47A4E',corcho:'#B98B5D',transparente:'#E8EEF2',palo:'#E8B7C0'};
+  function hexDe(c) { var w = c.toLowerCase().split(/[\s\/]+/); for (var i = w.length - 1; i >= 0; i--) if (HEX[w[i]]) return HEX[w[i]]; return HEX[w[0]] || null; }
   function tarjeta(p) {
     var li = document.createElement('li');
     li.className = 'tarjeta';
     var cs = p.colores || [];
-    var colores = cs.length ? (cs.length > 4 ? cs.slice(0, 4).join(', ') + ' y ' + (cs.length - 4) + ' más' : cs.join(', ')) : 'Pregunta por colores';
-    var inicial = (NOMBRES[p.categoria] || p.nombre).charAt(0);
     li.innerHTML =
-      '<div class="foto" aria-hidden="true"><b></b><span>Foto próximamente</span></div>' +
-      '<div class="info"><h3></h3><span class="clave"></span><p></p>' +
-      '<span class="det"></span><span class="det tallas"></span>' +
+      '<div class="foto" aria-hidden="true"><span>Foto en camino</span></div>' +
+      '<div class="info"><h3></h3><span class="clave"></span>' +
+      '<span class="muestras"></span><span class="det tallas"></span>' +
       '<div class="agregar"><button class="btn" type="button"></button></div></div>';
-    li.querySelector('.foto b').textContent = inicial;
     if (p.recomendado || p.nuevo) {
       var s = document.createElement('span');
       s.className = 'sello' + (p.recomendado ? '' : ' nuevo');
@@ -281,8 +283,12 @@
     }
     li.querySelector('h3').textContent = p.nombre;
     li.querySelector('.clave').textContent = p.ref ? 'Clave ' + p.ref : '';
-    li.querySelector('p').textContent = p.descripcion || '';
-    li.querySelector('.det').textContent = (cs.length > 1 ? cs.length + ' colores: ' : 'Color: ') + colores;
+    var mu = li.querySelector('.muestras'), hechos = {};
+    cs.forEach(function (c) { var h = hexDe(c); if (h && !hechos[h] && Object.keys(hechos).length < 8) { hechos[h] = 1; var i = document.createElement('i'); i.style.background = h; i.title = c; mu.appendChild(i); } });
+    var n = Object.keys(hechos).length;
+    if (cs.length > n) mu.appendChild(document.createTextNode((n ? '+' + (cs.length - n) : cs.length + (cs.length === 1 ? ' color' : ' colores'))));
+    if (!cs.length) mu.textContent = 'Pregunta por colores';
+    li.title = cs.join(', ');
     li.querySelector('.tallas').textContent = p.tallas ? 'Tallas: ' + p.tallas.join(', ') : '';
     var b = li.querySelector('button');
     function estado() { var e = enLista(p.id); b.textContent = e ? 'En tu lista ✓' : 'Agregar a mi lista'; b.setAttribute('aria-pressed', e); }
